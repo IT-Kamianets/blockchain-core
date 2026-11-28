@@ -18,30 +18,39 @@ Every module and chain of the framework is built and tested against this stack.
 
 | Component  | Tested with    | Supported line |
 |------------|----------------|----------------|
-| Cosmos SDK | v0.53.6        | v0.53.x        |
-| CometBFT   | v0.38.21       | v0.38.x        |
-| ibc-go     | v10.4.0        | v10.4.x        |
+| Cosmos SDK | v0.55.1        | v0.55.x        |
+| CometBFT   | v0.40.0        | v0.40.x        |
+| ibc-go     | v11.2.0        | v11.2.x        |
 | Ignite CLI | v30.0.0-rc.2   | v30.0.x        |
-| Go         | 1.26.7         | 1.26.x         |
+| Go         | 1.27.4         | 1.27.x         |
 
 The same table is available in code as `compat.Matrix`, and
-`compat.Check(compat.CosmosSDK, "v0.53.9")` tells a module whether it runs on a
+`compat.Check(compat.CosmosSDK, "v0.55.3")` tells a module whether it runs on a
 supported version.
+
+Since v0.2.0 the framework is on Cosmos SDK v0.55. v0.1.0 was the last release
+on v0.53. Cosmos SDK v0.54 moved `cosmossdk.io/x/upgrade` to
+`github.com/cosmos/cosmos-sdk/x/upgrade`, the store to
+`github.com/cosmos/cosmos-sdk/store/v2` and the logger to `cosmossdk.io/log/v2`;
+code that imports `blockchain-core` uses those paths too.
 
 ### The `replace` block
 
-Cosmos SDK v0.53 needs a few `replace` directives in the `go.mod` of the
+Cosmos SDK v0.55 needs a few `replace` directives in the `go.mod` of the
 program that is built, which Go does not pass on from libraries. Ignite adds
 them to every chain it scaffolds; a module that has its own tests needs them too:
 
 ```
 replace (
-	github.com/bytedance/sonic => github.com/bytedance/sonic v1.15.0
-	github.com/gin-gonic/gin => github.com/gin-gonic/gin v1.9.1
+	github.com/bytedance/sonic => github.com/bytedance/sonic v1.15.4
 	github.com/syndtr/goleveldb => github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7
-	nhooyr.io/websocket => github.com/coder/websocket v1.8.7
 )
 ```
+
+The `sonic` line is for Go 1.27. A chain that keeps buf as a Go tool
+dependency, as Ignite does, may also need to align the OpenTelemetry log
+modules: `go get go.opentelemetry.io/otel/sdk/log@latest` and the log exporters
+it lists, then `go mod tidy`.
 
 ## Packages
 

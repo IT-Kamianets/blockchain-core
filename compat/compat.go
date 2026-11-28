@@ -25,7 +25,7 @@ type Entry struct {
 	Name string
 	// Tested is the exact version the framework's tests run against.
 	Tested string
-	// Line is the major.minor line that is supported, for example "v0.53".
+	// Line is the major.minor line that is supported, for example "v0.55".
 	// Any patch release on this line is accepted.
 	Line string
 }
@@ -33,11 +33,11 @@ type Entry struct {
 // Matrix is the list of supported components. Every module and chain of the
 // framework is built against exactly this stack.
 var Matrix = []Entry{
-	{Name: CosmosSDK, Tested: "v0.53.6", Line: "v0.53"},
-	{Name: CometBFT, Tested: "v0.38.21", Line: "v0.38"},
-	{Name: IBCGo, Tested: "v10.4.0", Line: "v10.4"},
+	{Name: CosmosSDK, Tested: "v0.55.1", Line: "v0.55"},
+	{Name: CometBFT, Tested: "v0.40.0", Line: "v0.40"},
+	{Name: IBCGo, Tested: "v11.2.0", Line: "v11.2"},
 	{Name: Ignite, Tested: "v30.0.0-rc.2", Line: "v30.0"},
-	{Name: Go, Tested: "v1.26.7", Line: "v1.26"},
+	{Name: Go, Tested: "v1.27.4", Line: "v1.27"},
 }
 
 // Lookup returns the matrix entry for a component.
@@ -52,7 +52,7 @@ func Lookup(name string) (Entry, bool) {
 
 // Check reports whether a version of a component is supported. The version
 // may be written with or without the leading "v", and a Go toolchain version
-// such as "go1.26.7" is accepted for the Go component.
+// such as "go1.27.4" is accepted for the Go component.
 func Check(name, version string) error {
 	e, ok := Lookup(name)
 	if !ok {
@@ -82,7 +82,7 @@ func normalize(name, version string) string {
 	if v != "" && !strings.HasPrefix(v, "v") {
 		v = "v" + v
 	}
-	// "go1.26" style versions have no patch part; semver needs one.
+	// "go1.27" style versions have no patch part; semver needs one.
 	if name == Go && strings.Count(v, ".") == 1 {
 		v += ".0"
 	}
